@@ -2,11 +2,15 @@
 
 AI assisted operating plan for paid media teams.
 
+Live demo: https://media-buyer-signal-tower.vercel.app
+
+Source: https://github.com/maxpetrusenko/media-buyer-signal-tower
+
 ## What does this tool do?
 
 Media Buyer Signal Tower turns paid media performance data into a daily action plan. It ingests campaign, creative, and landing page metrics, normalizes KPI math, identifies winners and waste, and produces:
 
-- channel, campaign, and creative performance dashboard
+- channel, campaign, ad set, creative, and landing page performance dashboard
 - grounded insights with metric citations
 - ranked action queue for scale, cut, creative tests, and landing page tests
 - creative test briefs

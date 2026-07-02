@@ -221,6 +221,42 @@ export function SignalTower() {
         </div>
       </section>
 
+      <section className="panel detail-panel">
+        <div className="panel-heading">
+          <h2>Campaign detail</h2>
+          <span>Channel, ad set, creative, page, spend, leads, CPL, ROAS</span>
+        </div>
+        <div className="detail-table" role="table" aria-label="Campaign performance detail">
+          <div className="detail-row detail-head" role="row">
+            <span>Channel</span>
+            <span>Campaign</span>
+            <span>Ad set</span>
+            <span>Creative</span>
+            <span>Page</span>
+            <span>Spend</span>
+            <span>Leads</span>
+            <span>CPL</span>
+            <span>ROAS</span>
+          </div>
+          {analysis.records
+            .slice()
+            .sort((a, b) => b.spend - a.spend)
+            .map((record) => (
+              <div className="detail-row" key={record.id} role="row">
+                <span>{record.channel}</span>
+                <span>{record.campaign}</span>
+                <span>{record.adSet}</span>
+                <span>{record.creative}</span>
+                <span>{record.landingPage}</span>
+                <b>{formatMoney(record.spend)}</b>
+                <b>{record.leads}</b>
+                <b>{formatMoney(record.cpl)}</b>
+                <b>{record.roas.toFixed(1)}x</b>
+              </div>
+            ))}
+        </div>
+      </section>
+
       <section className="workbench">
         <div className="panel span-7">
           <div className="panel-heading">
