@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Media Buyer Signal Tower
 
-## Getting Started
+AI assisted operating plan for paid media teams.
 
-First, run the development server:
+## What does this tool do?
+
+Media Buyer Signal Tower turns paid media performance data into a daily action plan. It ingests campaign, creative, and landing page metrics, normalizes KPI math, identifies winners and waste, and produces:
+
+- channel, campaign, and creative performance dashboard
+- grounded insights with metric citations
+- ranked action queue for scale, cut, creative tests, and landing page tests
+- creative test briefs
+- landing page experiment ideas
+- exportable daily operator memo
+
+The demo runs without ad platform credentials. Use **Load demo** for seeded Google, Meta, TikTok, and Taboola data, or upload a CSV with columns such as `channel`, `campaign`, `adSet`, `creative`, `landingPage`, `angle`, `spend`, `impressions`, `clicks`, `leads`, `revenue`, and `leadQuality`.
+
+## Why did you build this one?
+
+It's Today Media wins through paid traffic, lead generation, landing page optimization, reporting, and fast media buyer decisions. A generic copy generator is useful, but the higher value problem is connecting performance data to action. This project focuses on the daily media buyer loop: measure, interpret, decide, test, and repeat.
+
+The MVP avoids brittle platform OAuth and spend writing flows so the reviewer can see value in under a minute. It still leaves obvious production extension points for Google, Meta, Taboola, and TikTok connectors.
+
+## What would you build next full time?
+
+First, I would add read only connectors for Google, Meta, Taboola, and TikTok. Then I would add controlled write flows for campaign QA, creative upload plans, and budget change approvals. After that I would build creative asset ingestion, Slack daily digests, anomaly alerts, landing page variant generation, and closed loop experiment memory so the system learns which hypotheses actually move ROI.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Optional AI/Tracing Env
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The app works without secrets using a deterministic analyst engine. If these env vars are present, `/api/analyze` rewrites the operator memo through OpenAI and traces the call through Langfuse.
 
-## Learn More
+```bash
+OPENAI_API_KEY=
+OPENAI_MODEL=gpt-5.3-mini
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+LANGFUSE_BASE_URL=https://cloud.langfuse.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Safety
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- No automatic budget changes.
+- No platform write actions in the MVP.
+- No real ad platform credentials required.
+- Recommendations cite the metric rows that produced them.
