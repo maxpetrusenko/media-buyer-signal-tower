@@ -4,13 +4,13 @@ Date: 2026-07-02
 
 ## Fable Status
 
-Requested Fable review could not run. Three Claude/Fable attempts failed with the same authentication error:
+Fable review passed after local Cursor login.
 
 ```text
-Failed to authenticate. API Error: 401 {"type":"error","error":{"type":"authentication_error","message":"Invalid authentication credentials"}}
+cursor agent -p --mode plan --trust --workspace /Users/maxpetrusenko/Desktop/Projects/media-buyer-signal-tower --model claude-fable-5-high ...
 ```
 
-Claude auth status showed Max's account as logged in, and no `ANTHROPIC_API_KEY` override was present. The local Cursor Fable config exists at `~/.cursor/agents/fable-reviewer.md`, but it references model `claude-fable-5`, which failed through the CLI.
+Verdict: PASS. Fable found no required fixes. It noted one optional code-reading polish item: either remove `@playwright/test` or add a smoke regression test and wire it into CI. This repo now keeps Playwright and runs `tests/analytics.spec.ts` in CI to assert the demo data produces a complete operator plan.
 
 ## Direct Audit
 
@@ -28,6 +28,7 @@ Claude auth status showed Max's account as logged in, and no `ANTHROPIC_API_KEY`
 | Exportable operator memo | Pass | UI exports memo as text |
 | README answers contest questions | Pass | README has what/why/next sections |
 | No automatic spend writes | Pass | App only produces simulated/exported recommendations |
+| Regression test for demo operator plan | Pass | `npm test` runs `tests/analytics.spec.ts` and CI includes `npm test` |
 
 ## Remaining Risk
 
